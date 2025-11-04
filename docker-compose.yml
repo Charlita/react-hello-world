@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  react-hello-world:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: react-hello-world
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - react-network
+
+networks:
+  react-network:
+    driver: bridge
+
